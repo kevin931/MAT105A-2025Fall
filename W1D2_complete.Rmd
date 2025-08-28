@@ -1,0 +1,228 @@
+---
+title: "Week 1 Day 2"
+output: pdf_document
+date: "2025-08-27"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction to R
+
+## Hello World
+
+This is the most basic R operations:
+
+```{r}
+1+3
+print("Hello World")
+```
+
+We can also assign values to variables:
+
+```{r}
+a <- 4.5
+b <- 12.3
+```
+
+```{r}
+a + b
+```
+
+```{r}
+our_class <- "MAT105"
+```
+
+```{r}
+
+```
+
+## Collections
+
+What if we have many values that we need to store? We can use `vector`, `list`, or `data.frame`. To start, let's generate a sequence of numbers in a **vector form**:
+
+To generate our own, we can use the following syntax:
+
+```{r}
+our_numbers <- 1:10
+our_numbers
+
+num2 <- c(2, 5)
+```
+
+A list can store many vectors or other types of data:
+
+```{r}
+our_list <- list(a = 1:10, b = c("MAT105A", "MAT105B"))
+```
+
+## Loops
+
+Sometimes, we need to perform an operation to every member of a collection.
+
+```{r}
+
+```
+
+Of course, we can do it directly:
+
+```{r}
+
+```
+
+## Functions and Help
+
+In R, we can call functions to perform tasks (so that we don't have to write everything from scratch)! For example, we can find the sum (i.e. add things together):
+
+```{r}
+sum(our_numbers)
+```
+
+Notice that `c()` is also a function!
+
+To get help, we can use the following syntax:
+
+```{r}
+help(sum)
+?sum
+```
+
+## Packages
+
+Let's not reinvent the wheels if we don't have to! That's what packages are for: we can use what others have created. One package we will be using is `tidyverse`, which is very helpful for data analyses.
+
+Let's first install the package:
+
+```{r, eval=FALSE}
+install.packages("tidyverse")
+install.packages("usdata")
+```
+
+Then, let's load the package:
+
+```{r}
+library(tidyverse)
+library(usdata)
+```
+
+## Reading Datasets
+
+In the class, we will mainly be using CSV (comma-separated values) files, which are widely compatible with R.
+
+Let's read in a dataset we'll be using today:
+
+```{r}
+df <- usdata::county
+
+head(df)
+```
+
+## Tidy Data Format
+
+Let's inspect the data again:
+
+```{r}
+head(df)
+```
+
+-   Each row is an observation (i.e. county)
+-   Each column is a variable
+
+# Types of Data
+
+## Categorical Data
+
+```{r}
+head(df$name)
+```
+
+Also note *nominal* vs *ordinal* data as introduced in IMS2.
+
+## Numerical Data
+
+### Continuous Data
+
+```{r}
+head(df$pop_change)
+```
+
+### Discrete Data
+
+```{r}
+# Counts
+head(df$pop2000)
+```
+
+\newpage
+
+# Bonus Contents:
+
+We didn't have time to get to these! Don't worry, we'll cover them later! I leave these here for your reference, in case you are interested.
+
+## Loops
+
+Sometimes, we need to perform an operation to every member of a collection.
+
+```{r}
+for (i in our_numbers) {
+  print(i+1)
+}
+```
+
+Of course, we can do it directly:
+
+```{r}
+our_numbers + 1
+```
+
+## Indexing Datasets
+
+Sometimes we want to look at some specific rows or columns of a data frame. We can use the `[]` notation to do that. To get the first 10 rows and the first 2 columns:
+
+```{r}
+df[1:10, 1:2]
+```
+
+We can also index columns by name. Notice that we use vectors to index multiple things:
+
+```{r}
+df[1:10, c("name", "state", "pop2017")]
+```
+
+We can also specify conditions (filtering):
+
+```{r}
+df[df$pop2017 >1000000, ]
+```
+
+## Data Processing with Tidyverse
+
+Personally, I prefer tidyverse for data manipulation because it's much more elegant.
+
+### The Pipe Operator
+
+The pipe operator takes something and pass it as the first argument to a function!
+
+```{r}
+1:10 %>%
+  sum()
+```
+
+But it's more useful for a data frame. For for example, we can perform slicing and column selection:
+
+```{r}
+df %>%
+  slice(1:10) %>%
+  select(name, state, pop2017)
+```
+
+This reads as: we take `df`, then take a `slice` of the first 10 rows, and select three columns named `name`, `state`, and `pop2017`.
+
+And filtering is easy as well:
+
+```{r}
+df %>%
+  filter(pop2017 > 1000000) %>%
+  select(name, state, pop2017)
+```
